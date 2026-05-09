@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money Time Hoops</title>
+  <meta name="description" content="Money Time Hoops youth basketball program for 3rd-8th grade players." />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #070707; color: #fff; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(7,7,7,.92); border-bottom: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+    .logo-row { display: flex; align-items: center; gap: 12px; }
+    .logo-mark { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); overflow: hidden; }
+    .logo-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand { margin: 0; font-weight: 900; font-size: 19px; letter-spacing: -.4px; }
+    .slogan { margin: 2px 0 0; color: #facc15; font-size: 11px; font-weight: 900; letter-spacing: 2.4px; text-transform: uppercase; }
+    .nav-links { display: none; gap: 20px; color: #d4d4d4; font-weight: 800; font-size: 14px; }
+    .nav-links a { text-decoration: none; }
+    .button { display: inline-block; background: #facc15; color: #090909; padding: 13px 21px; border-radius: 999px; font-weight: 950; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 12px 30px rgba(250,204,21,.22); }
+    .outline { background: rgba(255,255,255,.07); color: white; border: 1px solid rgba(255,255,255,.18); box-shadow: none; }
+    .hero { background: radial-gradient(circle at 20% 20%, rgba(250,204,21,.22), transparent 30%), radial-gradient(circle at 80% 10%, rgba(34,197,94,.18), transparent 31%), #070707; padding: 82px 0 92px; }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 46px; align-items: center; }
+    .badge { display: inline-block; color: #fde047; background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.3); border-radius: 999px; padding: 9px 14px; font-weight: 900; font-size: 14px; margin-bottom: 20px; }
+    h1 { font-size: clamp(44px, 8vw, 78px); line-height: .95; margin: 0; letter-spacing: -2.5px; font-weight: 950; }
+    .lead { color: #d4d4d4; font-size: 19px; line-height: 1.7; max-width: 610px; margin: 24px 0 0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .chip { background: rgba(255,255,255,.1); color: #e5e5e5; padding: 10px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+    .hero-card { border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.06); padding: 20px; border-radius: 34px; box-shadow: 0 30px 70px rgba(0,0,0,.36); }
+    .inner-card { background: #111; border-radius: 26px; padding: 26px; }
+    .hero-logo { width: 190px; max-width: 65%; display: block; margin: 0 auto 18px; filter: drop-shadow(0 18px 24px rgba(0,0,0,.42)); }
+    .eyebrow { color: #facc15; font-size: 13px; font-weight: 950; letter-spacing: 3px; text-transform: uppercase; margin: 0; }
+    .card-title { margin: 8px 0 18px; font-size: 31px; line-height: 1.05; font-weight: 950; letter-spacing: -1px; }
+    .check-row { display: flex; gap: 12px; background: rgba(255,255,255,.07); padding: 15px; border-radius: 18px; margin-top: 11px; color: #eee; font-weight: 800; }
+    .check { color: #22c55e; font-weight: 950; }
+    section { padding: 78px 0; }
+    h2 { margin: 12px 0 0; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: -1.7px; font-weight: 950; }
+    .section-text { color: #d4d4d4; font-size: 18px; line-height: 1.75; max-width: 720px; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 42px; }
+    .benefit-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.11); border-radius: 26px; padding: 24px; }
+    .icon-circle { width: 48px; height: 48px; border-radius: 17px; display: grid; place-items: center; background: #facc15; color: #090909; font-weight: 950; margin-bottom: 18px; }
+    .benefit-card h3 { margin: 0; font-size: 22px; font-weight: 950; }
+    .benefit-card p { color: #d4d4d4; line-height: 1.65; margin-bottom: 0; }
+    .stat-band { background: rgba(255,255,255,.045); border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); padding: 46px 0; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .stat-card { background: #070707; border-radius: 24px; padding: 28px; border: 1px solid rgba(255,255,255,.08); }
+    .stat-big { color: #facc15; font-size: 48px; margin: 0; font-weight: 950; }
+    .registration { background: radial-gradient(circle at 15% 20%, rgba(250,204,21,.12), transparent 28%), radial-gradient(circle at 85% 25%, rgba(34,197,94,.12), transparent 30%), #070707; border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .registration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 34px; align-items: start; }
+    .form-card { background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.12); border-radius: 34px; padding: 28px; box-shadow: 0 28px 70px rgba(0,0,0,.28); }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-weight: 850; margin-bottom: 8px; color: #f5f5f5; }
+    .field input, .field select, .field textarea { width: 100%; background: #0f0f0f; color: white; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 14px 15px; font-size: 16px; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,.14); }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .hidden { position: absolute; overflow: hidden; clip: rect(0 0 0 0); height: 1px; width: 1px; margin: -1px; padding: 0; border: 0; }
+    .fine-print { color: #a3a3a3; font-size: 14px; line-height: 1.55; margin-top: 14px; }
+    .payment-box { background: #111; border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 22px; margin-top: 24px; }
+    .payment-line { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid rgba(255,255,255,.1); padding: 13px 0; font-weight: 850; }
+
+    .payment-note-link { color: #facc15; text-decoration: none; font-weight: 900; }
+    .qr-card { margin-top: 22px; background: #fff; border-radius: 24px; padding: 14px; text-align: center; }
+    .qr-card img { width: 100%; max-width: 290px; display: block; margin: 0 auto; border-radius: 18px; }
+    .pay-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .pay-chip { display: inline-block; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: white; text-decoration: none; border-radius: 999px; padding: 11px 14px; font-weight: 850; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 34px; align-items: center; }
+    .price-card { background: #facc15; color: #090909; border-radius: 34px; padding: 28px; box-shadow: 0 25px 65px rgba(250,204,21,.18); }
+    .price { display: flex; align-items: flex-end; gap: 8px; margin: 18px 0; }
+    .price-number { font-size: 64px; line-height: 1; font-weight: 950; margin: 0; }
+    .price-box { background: #090909; color: white; border-radius: 24px; padding: 20px; margin-top: 20px; }
+    .price-line { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.14); padding: 14px 0; font-weight: 850; }
+    .contact { background: #111; padding: 74px 0; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px; align-items: center; }
+    .contact-card { display: block; text-decoration: none; color: white; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; padding: 22px; margin-top: 14px; }
+    footer { border-top: 1px solid rgba(255,255,255,.1); padding: 28px 0; color: #a3a3a3; font-size: 14px; }
+    @media (min-width: 780px) { .nav-links { display: flex; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="logo-row">
+          <div class="logo-mark"><img src="assets/logo.png" alt="Money Time Hoops logo"></div>
+          <div><p class="brand">Money Time Hoops</p><p class="slogan">Earn It. Cash It.</p></div>
+        </div>
+        <nav class="nav-links">
+          <a href="#program">Program</a>
+          <a href="#register">Register</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="button" href="#register">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge">Tryouts for 3rd–8th Grade</div>
+          <h1>Built for players who want to get better.</h1>
+          <p class="lead">Money Time Hoops is a competitive youth basketball program focused on development, accountability, film study, stats, and real improvement.</p>
+          <div class="cta-row">
+            <a class="button" href="#register">Register for Tryouts</a>
+            <a class="button outline" href="#program">View Program</a>
+          </div>
+          <div class="chips">
+            <span class="chip">Small Teams</span><span class="chip">Film Included</span><span class="chip">Stats Tracked</span><span class="chip">Quarterly Reviews</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="inner-card">
+            <img class="hero-logo" src="assets/logo.png" alt="Money Time Hoops logo">
+            <p class="eyebrow">Player Development</p>
+            <h2 class="card-title">Earn it in practice. Cash it on game day.</h2>
+            <div class="check-row"><span class="check">✓</span> 3rd–8th grade boys basketball program</div>
+            <div class="check-row"><span class="check">✓</span> Small rosters for more reps and playing opportunities</div>
+            <div class="check-row"><span class="check">✓</span> Weekly parent Zoom meetings</div>
+            <div class="check-row"><span class="check">✓</span> Quarterly player progress reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="program">
+      <div class="wrap">
+        <p class="eyebrow">The Program</p>
+        <h2>More than just tournaments.</h2>
+        <p class="section-text">Our goal is to build smarter, tougher, more confident players through consistent coaching, competitive reps, and clear feedback.</p>
+        <div class="benefits-grid">
+          <div class="benefit-card"><div class="icon-circle">1</div><h3>Small Team Sizes</h3><p>More reps, more attention, and more chances to develop in real game situations.</p></div>
+          <div class="benefit-card"><div class="icon-circle">2</div><h3>Competitive Schedule</h3><p>Players will be challenged with consistent tournament play and quality competition.</p></div>
+          <div class="benefit-card"><div class="icon-circle">3</div><h3>Games & Practices Filmed</h3><p>Film gives players and parents a clear way to see development over time.</p></div>
+          <div class="benefit-card"><div class="icon-circle">4</div><h3>Stats Tracked</h3><p>Player progress is measured through stats, film, and quarterly reviews.</p></div>
+          <div class="benefit-card"><div class="icon-circle">5</div><h3>Parent Communication</h3><p>Weekly parent Zoom meetings keep families informed and connected.</p></div>
+          <div class="benefit-card"><div class="icon-circle">6</div><h3>Guaranteed Improvement</h3><p>Players who buy in, attend, and compete will get better in our system.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-band">
+      <div class="wrap stat-grid">
+        <div class="stat-card"><p class="stat-big">3rd–8th</p><p>Grade levels served</p></div>
+        <div class="stat-card"><p class="stat-big">Film</p><p>Games and practices recorded</p></div>
+        <div class="stat-card"><p class="stat-big">Stats</p><p>Progress tracked with data</p></div>
+      </div>
+    </div>
+
+    <section id="register" class="registration">
+      <div class="wrap registration-grid">
+        <div>
+          <p class="eyebrow">Tryout Registration</p>
+          <h2>Reserve your player’s spot.</h2>
+          <p class="section-text">Complete the form below to reserve your player's spot. Coach D will follow up with next steps.</p>
+          <div class="payment-box">
+            <p class="eyebrow">Tryout Payment</p>
+            <div class="payment-line"><span>Tryout Fee</span><strong>$10 per player</strong></div>
+            <div class="payment-line"><span>Monthly Club Fee</span><strong>$225 / month</strong></div>
+            <div class="payment-line"><span>Tournament Fee</span><strong>$50 / tournament</strong></div>
+            <div class="payment-line" style="border-bottom:none;"><span>Cash App</span><strong>$MTHSports</strong></div>
+            <div class="pay-actions">
+              <a class="pay-chip" href="https://cash.app/$MTHSports" target="_blank" rel="noopener">Open Cash App</a>
+              <span class="pay-chip">Scan QR or pay in Cash App</span>
+            </div>
+            <div class="qr-card">
+              <img src="assets/cashapp-qr.png" alt="Cash App QR code for $MTHSports">
+            </div>
+            <p class="fine-print">To complete tryout registration, scan the QR code or send the $10 tryout fee via Cash App to <a class="payment-note-link" href="https://cash.app/$MTHSports" target="_blank" rel="noopener">$MTHSports</a>. Please include your player's name in the payment note.</p>
+          </div>
+        </div>
+
+        <form class="form-card" name="tryout-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="tryout-registration">
+          <p class="hidden"><label>Don’t fill this out if you’re human: <input name="bot-field"></label></p>
+
+          <div class="field"><label for="parentName">Parent / Guardian Name</label><input id="parentName" name="parent-name" type="text" placeholder="Parent name" required></div>
+          <div class="field"><label for="playerName">Player Name</label><input id="playerName" name="player-name" type="text" placeholder="Player name" required></div>
+          <div class="field"><label for="grade">Player Grade</label><select id="grade" name="player-grade" required><option value="">Select grade</option><option>3rd Grade</option><option>4th Grade</option><option>5th Grade</option><option>6th Grade</option><option>7th Grade</option><option>8th Grade</option></select></div>
+          <div class="field"><label for="phone">Parent Phone Number</label><input id="phone" name="parent-phone" type="tel" placeholder="480-000-0000" required></div>
+          <div class="field"><label for="email">Parent Email</label><input id="email" name="parent-email" type="email" placeholder="parent@email.com" required></div>
+          <div class="field"><label for="experience">Player Experience</label><select id="experience" name="player-experience"><option value="">Select one</option><option>Beginner</option><option>Rec League</option><option>School Team</option><option>Club / Travel Ball</option></select></div>
+          <div class="field"><label for="notes">Anything Coach D should know?</label><textarea id="notes" name="notes" placeholder="Position, current team, goals, questions, etc."></textarea></div>
+          <button class="button" type="submit" style="width:100%; font-size:16px; cursor:pointer;">Submit Registration</button>
+          <div id="formMessage" class="fine-print" style="display:none; margin-top:16px;"></div>
+          <p class="fine-print">After you submit the form, Coach D will receive your registration and follow up with tryout details.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap pricing-grid">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h2>Straightforward monthly club pricing.</h2>
+          <p class="section-text">Pricing is built to keep the program organized while giving players access to coaching, practices, film, stats, and competitive events.</p>
+          <div class="check-row"><span class="check">✓</span> Small rosters and structured development</div>
+          <div class="check-row"><span class="check">✓</span> Game film, practice film, and stat keeping</div>
+          <div class="check-row"><span class="check">✓</span> Weekly parent Zoom meetings</div>
+          <div class="check-row"><span class="check">✓</span> Quarterly player progress reviews</div>
+        </div>
+        <div class="price-card">
+          <p class="eyebrow" style="color:#090909;">Club Program</p>
+          <div class="price"><p class="price-number">$225</p><p style="margin:0 0 8px;font-weight:950;font-size:18px;">/ month</p></div>
+          <div class="price-box">
+            <div class="price-line"><span>Tournament Fee</span><strong>$50 / tournament</strong></div>
+            <div class="price-line"><span>Tryout Fee</span><strong>$10</strong></div>
+            <div class="price-line" style="border-bottom:none;"><span>Grades</span><strong>3rd–8th</strong></div>
+          </div>
+          <a class="button" style="background:#090909;color:white;width:100%;text-align:center;margin-top:22px;" href="#register">Start Registration</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Ready to get started?</h2>
+          <p class="section-text">Contact Coach D for tryout details, team availability, and next steps for joining Money Time Hoops.</p>
+        </div>
+        <div>
+          <a class="contact-card" href="mailto:CoachD@moneytimehoops.com"><strong style="color:#facc15;">Email</strong><div style="margin-top:5px;font-size:20px;font-weight:950;">CoachD@moneytimehoops.com</div></a>
+          <a class="contact-card" href="tel:4802998130"><strong style="color:#facc15;">Phone</strong><div style="margin-top:5px;font-size:20px;font-weight:950;">480-299-8130</div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;"><span>© 2026 Money Time Hoops. All rights reserved.</span><strong style="color:#facc15;">Earn It. Cash It.</strong></div></footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.querySelector('form[name="tryout-registration"]');
+    var message = document.getElementById("formMessage");
+    if (!form) return;
+
+    function encode(data) {
+      return new URLSearchParams(data).toString();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var formData = new FormData(form);
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode(formData)
+      })
+      .then(function () {
+        if (message) {
+          message.style.display = "block";
+          message.style.color = "#22c55e";
+          message.textContent = "Registration submitted. Coach D will follow up with tryout details.";
+        }
+        form.reset();
+      })
+      .catch(function () {
+        if (message) {
+          message.style.display = "block";
+          message.style.color = "#f87171";
+          message.textContent = "Something went wrong. Please email CoachD@moneytimehoops.com.";
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
